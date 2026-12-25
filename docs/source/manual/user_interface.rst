@@ -78,3 +78,12 @@ By default, run all the listed tasks
 .. option::  --dump_waveform <string>
 
   Enable waveform to be outputted. Specify the format of waveform file, [ ``none`` | ``vcd`` | ``fsdb`` ]
+
+.. option:: --log_file <string>
+
+  Output all the messages to a log file. For example, ``--log_file ../logs/test.log``. If not specified, no log file will be outputted to. 
+
+.. option:: --log_mode <string>
+
+  Can be [ ``file`` | ``both`` ]. Specify if the log can be printed on file, terminal or both. If not specified, when a log file is specifed, messages will be outputted to both log file and terminal. If not specified, when a log file is not specified, messages will be outputted to terminal only. 
+
