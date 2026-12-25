@@ -44,7 +44,7 @@ list_preconfig_cocotb_tasks:
 # - ``FABRIC_NAME=<string>``: see details in :ref:`developer_build_system_variables`
 # - ``BENCHMARK_SUITE_NAME=<string>``: see details in :ref:`developer_build_system_variables`
 	currDir=$${PWD} && \
-	${PYTHON_EXEC} ${SCRIPT_DIR}/run_cocotb_task.py --config tasks/${FABRIC_NAME}/${BENCHMARK_SUITE_NAME}_benchmark_task${COCOTB_TASK_CONFIG_POSTFIX}.yaml --task ${COCOTB_TASKS} -j ${NUM_JOBS} --new_thread_wait_time ${SIM_THREAD_WAIT_TIME} --list_tasks || exit 1; \
+	${PYTHON_EXEC} ${SCRIPT_DIR}/run_cocotb_task.py --config tasks/${FABRIC_NAME}/${BENCHMARK_SUITE_NAME}_benchmark_task${COCOTB_TASK_CONFIG_POSTFIX}.yaml --task ${COCOTB_TASKS} -j ${NUM_JOBS} --new_thread_wait_time ${SIM_THREAD_WAIT_TIME} --list_tasks --log_file list_preconfig_cocotb_tasks.log || exit 1; \
 
 setup_preconfig_cocotb: uncompress_golden_copies
 # Setup the environment for cocotb tests by creating symbolic links and adapt testbench files
@@ -53,7 +53,7 @@ setup_preconfig_cocotb: uncompress_golden_copies
 # - ``FABRIC_NAME=<string>``: see details in :ref:`developer_build_system_variables`
 # - ``BENCHMARK_SUITE_NAME=<string>``: see details in :ref:`developer_build_system_variables`
 	currDir=$${PWD} && \
-	${PYTHON_EXEC} ${SCRIPT_DIR}/run_cocotb_task.py --config tasks/${FABRIC_NAME}/${BENCHMARK_SUITE_NAME}_benchmark_task${COCOTB_TASK_CONFIG_POSTFIX}.yaml --task ${COCOTB_TASKS} -j ${NUM_JOBS} --new_thread_wait_time ${SIM_THREAD_WAIT_TIME} --setup || exit 1; \
+	${PYTHON_EXEC} ${SCRIPT_DIR}/run_cocotb_task.py --config tasks/${FABRIC_NAME}/${BENCHMARK_SUITE_NAME}_benchmark_task${COCOTB_TASK_CONFIG_POSTFIX}.yaml --task ${COCOTB_TASKS} -j ${NUM_JOBS} --new_thread_wait_time ${SIM_THREAD_WAIT_TIME} --setup --log_file setup_preconfig_cocotb.log || exit 1; \
 
 run_preconfig_cocotb:
 # Setup the environment for cocotb tests by creating symbolic links and adapt testbench files
@@ -62,7 +62,7 @@ run_preconfig_cocotb:
 # - ``FABRIC_NAME=<string>``: see details in :ref:`developer_build_system_variables`
 # - ``BENCHMARK_SUITE_NAME=<string>``: see details in :ref:`developer_build_system_variables`
 	currDir=$${PWD} && \
-	${PYTHON_EXEC} ${SCRIPT_DIR}/run_cocotb_task.py --config tasks/${FABRIC_NAME}/${BENCHMARK_SUITE_NAME}_benchmark_task${COCOTB_TASK_CONFIG_POSTFIX}.yaml --task ${COCOTB_TASKS} -j ${NUM_JOBS} --new_thread_wait_time ${SIM_THREAD_WAIT_TIME} --simulator ${SIM} --netlist_type ${NETLIST_TYPE} --params MAKEFILE_INC_HOME:${PWD}/../utils/cocotb_makeinc --sim_start_wait_time ${SIM_START_WAIT_TIME} --log_check_wait_time ${LOG_CHECK_WAIT_TIME} ${CLEAN_PREVIOUS_RUN} --dump_waveform ${WAVEFORM} --sdf_annotation || exit 1; \
+	${PYTHON_EXEC} ${SCRIPT_DIR}/run_cocotb_task.py --config tasks/${FABRIC_NAME}/${BENCHMARK_SUITE_NAME}_benchmark_task${COCOTB_TASK_CONFIG_POSTFIX}.yaml --task ${COCOTB_TASKS} -j ${NUM_JOBS} --new_thread_wait_time ${SIM_THREAD_WAIT_TIME} --simulator ${SIM} --netlist_type ${NETLIST_TYPE} --params MAKEFILE_INC_HOME:${PWD}/../utils/cocotb_makeinc --sim_start_wait_time ${SIM_START_WAIT_TIME} --log_check_wait_time ${LOG_CHECK_WAIT_TIME} ${CLEAN_PREVIOUS_RUN} --dump_waveform ${WAVEFORM} --sdf_annotation --log_file run_preconfig_cocotb.log  || exit 1; \
 
 
 # Functions to extract comments from Makefiles
